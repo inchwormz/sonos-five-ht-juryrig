@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sonos-five-ht-juryrig"
+version = "0.1.0"
+description = "Jury-rig Sonos Five as HT primary with two Ones as surrounds (RE of Desktop Controller 90.0.77070)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "soco>=0.30.0",
+  "requests>=2.28.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0.0"]
+
+[project.scripts]
+sonos-five-ht = "sonos_ht_juryrig.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["sonos_ht_juryrig*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
